@@ -1,0 +1,5 @@
+com\ecommerce\catalog\store\ProductStore.class
+com\ecommerce\catalog\controller\CatalogExceptionHandler.class
+com\ecommerce\catalog\CatalogApplication.class
+com\ecommerce\catalog\controller\ProductController.class
+com\ecommerce\catalog\model\Product.class

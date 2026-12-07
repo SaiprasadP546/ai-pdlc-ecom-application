@@ -1,0 +1,42 @@
+{
+  "stories": [
+    {
+      "id": "US-1",
+      "service": "catalog-service",
+      "title": "Browse products",
+      "acceptanceCriteria": [
+        "Given products exist, when GET /api/products is called, then return HTTP 200 with a product list.",
+        "Given a valid product ID, when GET /api/products/{id} is called, then return HTTP 200.",
+        "Given an unknown product ID, when GET /api/products/{id} is called, then return HTTP 404."
+      ]
+    },
+    {
+      "id": "US-2",
+      "service": "cart-service",
+      "title": "Manage cart items",
+      "acceptanceCriteria": [
+        "Given a valid product and positive quantity, when the item is added, then return HTTP 200 or 201.",
+        "Given zero or negative quantity, when an item is added or updated, then return HTTP 400.",
+        "Given quantity above available stock, when an item is added or updated, then return HTTP 409.",
+        "Given an existing item, when it is removed, then return HTTP 204."
+      ]
+    },
+    {
+      "id": "US-3",
+      "service": "order-service",
+      "title": "Place an order",
+      "acceptanceCriteria": [
+        "Given a non-empty cart and sufficient stock, when checkout is requested, then return HTTP 201 with the order.",
+        "Given an empty cart, when checkout is requested, then return HTTP 400.",
+        "Given insufficient stock, when checkout is requested, then return HTTP 409.",
+        "Given a valid order ID, when the order is requested, then return HTTP 200.",
+        "Given an unknown order ID, when the order is requested, then return HTTP 404."
+      ]
+    }
+  ],
+  "assumptions": [
+    "In-memory state is sufficient for v1.",
+    "No persistent database or external service is required.",
+    "Cart and order APIs use string IDs."
+  ]
+}

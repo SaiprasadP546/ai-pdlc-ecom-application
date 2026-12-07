@@ -1,0 +1,21 @@
+# Factory Decision Log
+
+- Trigger agent is `agents/orchestrator.md`.
+- Target stack is Java 21, Spring Boot 3, Maven multi-module microservices (`catalog-service`, `cart-service`, `order-service`).
+- Developer generates one microservice at a time (including `pom.xml` and Java classes).
+- Existing workspace was absent. The orchestrator initialized it, generated BA/architecture artifacts, scaffolded all three services, created JUnit 5/MockMvc tests, and requested rework because Maven was unavailable.
+- Maven test execution was rerun successfully using IntelliJ's bundled Maven 3 and JetBrains JBR. All 14 MockMvc tests passed, and the reviewer verdict was APPROVED.
+- Orchestrator was rerun on 2026-12-03 against the existing workspace. Maven test execution passed again (14 tests, zero failures/errors); no source changes required and reviewer remains APPROVED.
+- On the subsequent orchestrator invocation, the workspace directory was absent. The current INSTRUCTIONS.md and factory.config.yaml scope this run to catalog-service only, so the workspace was initialized for that service rather than the earlier three-service scope. Maven tests passed (7 tests, zero failures/errors); reviewer status: APPROVED.
+- User confirmed the initial step must contain only one service. Reinitialized the absent workspace with catalog-service alone (no cart-service or order-service modules), ran `mvn clean install` successfully (7 tests, zero failures/errors), and recorded an APPROVED review.
+- Reran the orchestrator after updating the developer/scaffold instructions to explicitly require standard `src/main` and `src/test` layout. Workspace was absent and regenerated with catalog-service only. `mvn clean install` succeeded; 7 tests passed, with zero failures/errors; review status APPROVED.
+- Orchestrator was updated to reconcile disk state and default to the three-service build queue. This run initialized missing state/specs, generated catalog-service, cart-service, and order-service in separate developer batches using standard Maven layouts, ran `mvn test` successfully (18 tests, zero failures/errors), and completed review as APPROVED. No secret-like values were found in source/config files.
+- Moved the orchestrator execution-state location to repository-root `state.json` and updated every agent prompt plus `INSTRUCTIONS.md`.
+- 2026-12-03: Removed token-budget and token-usage monitoring from the factory configuration and execution state.
+- BA stage completed: added PRD and service-aligned user stories for catalog, cart, and order. V1 uses in-memory state, local validation, and no payments, authentication, persistent storage, or external integrations.
+- Architect stage completed: defined the Maven multi-module layout, service ports/packages, REST endpoints, record DTOs, validation rules, and build order `["catalog-service", "cart-service", "order-service"]`.
+- Developer catalog-service batch completed: added the Maven module, Spring Boot application, product record, thread-safe in-memory store, reservation endpoint, and clean 400/404/409 error handling. Self-check passed.
+- Developer cart-service batch completed: added the Maven module, cart application, immutable cart DTOs, thread-safe item store, add/update/remove endpoints, positive quantity validation, stock checks, and clean 400/404/409/204 responses. Self-check passed.
+- Developer order-service batch completed: added the Maven module, order application, immutable order DTOs, thread-safe order store, list/get/create endpoints, non-empty and positive quantity validation, stock checks, and 400/404/409 responses. Self-check passed.
+- Tester stage completed: 18 MockMvc tests passed across catalog, cart, and order services. Maven reactor build succeeded using IntelliJ's bundled Maven 3 and JBR.
+- Reviewer stage completed: APPROVED with zero critical and zero high findings. Contract alignment, positive quantity and stock validation, error handling, test results, and secret hygiene passed the audit.

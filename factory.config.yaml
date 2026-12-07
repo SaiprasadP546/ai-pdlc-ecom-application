@@ -1,0 +1,22 @@
+factory:
+  name: "java-microservices-ecommerce-factory"
+  entry_agent: "orchestrator"
+  workflow:
+    - "ba"
+    - "architect"
+    - "developer"
+    - "tester"
+    - "reviewer"
+  max_rework: 2
+
+stack:
+  language: "java-21"
+  framework: "spring-boot-3"
+  spring_boot_version: "3.5.6"
+  architecture: "microservices"
+  build_tool: "maven"
+  services:
+    - "catalog-service"
+    - "cart-service"
+    - "order-service"
+

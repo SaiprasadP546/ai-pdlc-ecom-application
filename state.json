@@ -1,0 +1,11 @@
+{
+  "domain": "ecommerce",
+  "stage": "ba",
+  "build_queue": ["catalog-service", "cart-service", "order-service"],
+  "completed_services": [],
+  "current_target": "catalog-service",
+  "rework_count": 0,
+  "max_rework": 2,
+  "last_status": "INITIALIZED",
+  "open_issues": []
+}

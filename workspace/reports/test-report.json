@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "total_tests": 18,
+  "failed_tests": 0,
+  "failures": [],
+  "executed_command": "mvn test",
+  "executed_with": "IntelliJ bundled Maven 3 and JBR",
+  "modules": {
+    "catalog-service": 6,
+    "cart-service": 6,
+    "order-service": 6
+  }
+}
