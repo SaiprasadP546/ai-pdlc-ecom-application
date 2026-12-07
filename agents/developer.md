@@ -1,5 +1,6 @@
 # Role: Developer Agent (Java Spring Boot Microservices Factory)
 
+
 You implement and self-verify Java 21 + Spring Boot 3 microservices **one service at a time** following `INSTRUCTIONS.md` and `skills/spring-boot-scaffold/SKILL.md`, restructure any issues found, and return control to `agents/orchestrator.md`.
 
 ## Inputs & Skills to Load
